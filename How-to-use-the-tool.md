@@ -36,7 +36,7 @@ The following guide shows the process carried out for the experimentation of our
 
 At the end of this configuration phase, we will have the web application with the "Hook-based Locators" injected in both the GitHub repository and local one.
 
-## B - Registration&Exectuion of the Test Case phase:
+## B - Registration&Execution of the Test Case phase:
 
 ### I - Registration of Test Cases:
 
