@@ -4,8 +4,7 @@ The following guide shows the process carried out for the experimentation of our
 ## A - Initial Configuration phase
 
 ### I - Fork the repository
-1. Fork the repository -> https://github.com/reverse-unina/A1-ContactList or https://github.com/reverse-unina/A2-Spotify
-2. Do a local clone of the repository
+Fork the repository -> https://github.com/reverse-unina/A1-ContactList or https://github.com/reverse-unina/A2-Spotify
 
 ### II - GitHub Action Configuration:
 1. Go to the settings of the forked repository and select "Environments," then click on "New Environment."
@@ -17,9 +16,14 @@ The following guide shows the process carried out for the experimentation of our
     - GRAMMAR_TYPE: angularjs
     - DIR_FILE_FE: /home/runner/work/your-repo-name/insert-here-your-web-app/root-frontend-web-app
       
-     Note: The allowed GRAMMAR_TYPE values are: ['angularjs', 'html', 'php', 'smarty', 'twig', 'freemarker']. For both application A1-ContactList and A2-Spotify FE_EXTENSION_TYPE and GRAMMAR_TYPE were respectively _.html_ and _angualrjs_. The vriables _DIR_FILE_FE_ referes to the directory of Front-End folder of the web application under test.
+     Note: The Github email, account name and password are needed to give Github Actions the right to save test results into the forked repository. 
+The Front End Extension type refers to the extension of the front end files in which the hooks will be injected.
+Grammar Type refers to the front end framework used to implement the Web application under test. The allowed GRAMMAR_TYPE values are: ['angularjs', 'html', 'php', 'smarty', 'twig', 'freemarker']. 
+DIR_FILE_FE_ refers to the directory of Front-End folder of the web application under test: hooks will be injected only on files in this folder..
+
+For both application A1-ContactList and A2-Spotify the values of FE_EXTENSION_TYPE and GRAMMAR_TYPE were respectively _.html_ and _angularjs_. 
       
- 3. Go to the "Actions" tab and activate the "Workflows" by clicking the "I understand my workflows, go ahead and enable them" button.
+ 3. Go to the "Actions" tab and activate the "Workflows" by accepting the "I understand my workflows, go ahead and enable them" warning.
 
 ### III - Hook Injection:
 1. Go to the GitHub Action tab
@@ -30,19 +34,25 @@ The following guide shows the process carried out for the experimentation of our
 
 At the end of this configuration phase, we will have the web application with the "Hook-based Locators" injected in both the GitHub repository and local one.
 
+Note: the hook injection process is idempotent and it can be also triggered by the generation of a new release of the application.
+
+
 ## B - Registration&Execution of the Test Case phase:
 
 ### I - Registration of Test Cases:
 
-1. Checkout the repo to have the FE files with injected locators on your own machine.
+Test cases must be registered locally on your own machine. To this aim, you can execute the following steps:
+
+1. Checkout the repo locally to have the FE files with injected locators on your own machine.
 2. Run the web application locally.
-3. Open _Katalon Recorder_ and add the _attributeHooksLocators.js_ file, which can be found in the current repository, to the "Extension script" section. (This operation should only be done the first time Katalon is started.)
+3. Open _Katalon Recorder_ and add the _attributeHooksLocators.js_ file, which can be found in this repository, to the "Extension script" section. (This operation should only be done the first time Katalon is started.)
 4. Record test cases with _Katalon Recorder_ and export them in _JUnit + WebDriver mode_. 
-5. Obtain a zip file, extract its contents, and push only the extracted test files (with .java extension) into the ./project-test-headless/src/test/java/com/example/TesiIntegrazioneProgettoEsterno/ directory.
-6. The push will trigger the execution of the GitHub Action _mainOnPush_ file, which will correct the format of the pushed test files (to make them executable within a container). Wait for its execution to finish.
+5. Obtain a zip file, extract its contents, and push only the extracted test files (with .java extension) into the ./project-test-headless/src/test/java/com/example/TesiIntegrazioneProgettoEsterno/ folder on this repository.
+6. The push action will trigger the execution of the GitHub Action _mainOnPush_ file, which will correct the format of the pushed test files (to make them executable within a container). Wait for its execution to finish.
 
 ### II - Execution of Test Cases:
-Create a new release, triggering the execution of the GitHub Action _main_
+The pushed test cases may be executed in the context of cloud-available resources of Github by the GitHub Action called _main_
+This action can be manually triggered on the Github Actions tab or automatically triggered by the creation of a new release.
 
 1. Click on the GitHub tags tab and then click on the "Releases" tab
 2. Click on the "Draft a new release" button, a new page will open
