@@ -54,10 +54,10 @@ Test cases must be registered locally on your own machine. To this aim, you can 
 The pushed test cases may be executed in the context of cloud-available resources of Github by the GitHub Action called _main_
 This action can be manually triggered on the Github Actions tab or automatically triggered by the creation of a new release.
 
-1. Click on the GitHub tags tab and then click on the "Releases" tab
-2. Click on the "Draft a new release" button, a new page will open
-3. Click on "Choose a tag" and write the new tag name and click on "Create new tag" button
-4. Click on the "Publis release" button, this will trigger the exection of the GitHub Action _main_, which is responsible for the exection of the test cases.
+1. Click on the GitHub tags tab and then click on the _"Releases"_ tab
+2. Click on the _"Draft a new release"_ button, a new page will open
+3. Click on _"Choose a tag"_ and write the new tag name and click on "Create new tag" button
+4. Click on the _"Publish release"_ button, this will trigger the exection of the GitHub Action _main_, which is responsible for the exection of the test cases.
     -  All test cases present in the "/project-test-headless/src/test/java/com/example/TesiIntegrazioneProgettoEsterno/" folder, which correspond to the test cases registered in the "Registration of Test Cases" section of this guide, will be executed.
 5. At the end of the execution of the GitHub Action _main_," all auto-generated reports related to the executed regression tests will be found within the ./TestSuite/nomeTagCreato directory of the created tag.
     _Note: Do not insert special characters in the tag name, such as the period ".". Use tags like "v1_0-Hooks" instead of tags like "v1.0-Hooks."_
@@ -69,7 +69,7 @@ This action can be manually triggered on the Github Actions tab or automatically
 2. Modify the application by making changes to the front-end.
 3. Commit and push the changes.
 4. The push will trigger the execution of the GitHub Action _mainOnPush_  which will re-inject hooks if necessary (this only occurs if the modifications include adding new elements to the front-end) and modify any new test files to make them compatible with the headless execution mode.
-5. After the execution of the GitHub Action finishes, pull the repository locally.
+5. After the execution of the GitHub Action finishes, update the local repository.
 
 ### II - Execution of test cases and evaluation of results:
 1. Release a new version of the application as shown in Section _II - Execution of Test Cases_ steps 1-4.
@@ -79,22 +79,17 @@ This action can be manually triggered on the Github Actions tab or automatically
 
 
 ### III - "Rollback" of the application:
+This experimentation is based on the injection of single changes on a Web application. 
+For this reason, after the previous phases including the injection of a change and the execution of the regression test, a rollback is needed to return to the initial version of the application.
 
-Since it was not possible to test our tool during the actual development cycle of an application, we adopted an approach to restore the application to its initial state after injecting a modification or defect into its source code, as well as after evaluating the results of the test cases.
+A possible solution to this problem may consist on the generation of new branches for each of the modified versions of the Web application.
+Another solution, that will be described in the following, consists in a sequence of operations aiming at carrying out a rollback of the injected change.
+
 To restore the application after each modification, we followed the following steps:
-1. We created a copy of the application after the "III - Hook Injection Phase". 
-2. This way, we obtained a version of the original application that differed only in having the injected hooks in the Front-End files.
-3. After injecting a modification into the web application's source code and evaluating the test case results, we restored the modified files by retrieving the original files from the copy made in step 1.
-After this "Rollback" we have to:
-1. Commit and push the changes.
-2. Wait for the completion of the GitHub Action "mainOnPush."
-3. After the execution of the GitHub Action finishes, pull the repository locally.
+1. We created a local copy of the application after the "III - Hook Injection Phase". This way, we obtained a version of the original application that differed only in having the injected hooks in the Front-End files.
+2. After injecting a modification into the web application's source code and evaluating the test case results, we restored the modified files by restoring the original files from the copy made in step 1.
+3. Commit and push the changes.
+4. Wait for the completion of the GitHub Action "mainOnPush."
+5. After the execution of the GitHub Action finishes, update the local repository.
 
-To repeat a new cycle of experimentation that in brief involves:
-1. Injecting defects into the source code
-2. Release of the new version of the application with the defects injected
-3. Execution of the GitHub Action _main_ related to the execution of test cases.
-4. Evaluation of the results of the tes cases
-5. Restoring the application to its initial state via the Rollback procedure mentioned above
-
-you need to repeat the steps includend in the section "C - Steps to perform for the experimentation cycle"
+At this point, a new experimentation cycle may be started by returning to phase C.
